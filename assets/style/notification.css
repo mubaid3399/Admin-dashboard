@@ -1,0 +1,87 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Rethink Sans';
+}
+ 
+:root{
+    --prmary-color: #A658A1;
+    --secondary-color: #211220;
+    --transition: all .2s ease-in;
+    --text-color: #5F6165;
+}
+
+.input-section{
+   border: 1px solid #EDDEEC;
+   outline: none;
+   font-size: 0.9rem;
+   color: var(--text-color);
+   border-radius: 6px;
+   padding: 2px 7px;
+   width: 300px;
+}
+.input{
+     position: relative;
+}
+
+.input i{
+    right: 8px;
+    top: 6px;
+    color: #5F6165;
+    cursor: pointer;
+}
+
+.filter{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    color: #5F6165;
+    font-size: 0.9rem !important;
+}
+.heading-1{
+    font-size: 0.9rem;
+    color: var(--text-color);
+    font-weight: 700;
+}
+.primary{
+    color: var(--prmary-color);
+}
+.tropghy{
+    height: 40px;
+    width: 40px;
+    background-color: #A658A1;
+    border-radius: 50%;
+}
+.tropghy i{
+    font-size: 1.1rem;
+}
+.content p{
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.icon i{
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+.hours p{
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+.button button{
+    border: none !important;
+    background-color: var(--prmary-color);
+    color: white;
+    padding: 5px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    border: 1px solid var(--prmary-color) !important;
+    transition: var(--transition);
+}
+.button button:hover{
+    background: transparent;
+    border: 1px solid var(--prmary-color) !important;
+    color: var(--prmary-color);
+}

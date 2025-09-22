@@ -1,0 +1,128 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Rethink Sans';
+}
+ 
+:root{
+    --prmary-color: #A658A1;
+    --secondary-color: #211220;
+    --transition: all .2s ease-in;
+}
+
+/* aside section start */
+
+.nav-item a{
+    font-size: .9rem;
+    color: #5F6165!important;
+    border-radius: 7px;
+    font-weight: 600;
+}
+ 
+.nav-item a:hover,
+.nav-item a:focus{
+    background-color: #F3EAF4;
+    color: var(--prmary-color) !important;
+}
+
+
+/* aside section end */
+
+
+
+/* main section start */
+
+ .disable{
+    color: #A9A4AB;
+    font-size: 0.8rem;
+ }
+ .heading{
+    font-size: 1.3rem;
+    font-weight: 700;
+ }
+
+.search{
+    border: 1px solid var(--prmary-color);
+    width: 180px;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    border-radius: 20px;
+    outline: none;
+
+}
+ .profile img{
+    cursor: pointer;
+ }
+.profile i{
+    cursor: pointer;
+    color: #5F6165;
+    font-weight: 500;
+}
+.overview{
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+.cart-img{
+    background-color: #EDDEEC;
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+}
+.cart-img i{
+    font-size: 1.1rem;
+    color: var(--prmary-color);
+}
+/* keyword form */
+.special{
+  background: linear-gradient(to right, #862680, #ddcbdc);
+ 
+}
+.special i{
+     color: black !important;
+}
+.row-content h3{
+    margin-bottom: 0px;
+    font-size: 1.1rem;
+}
+ 
+.select {
+  outline: none !important;
+  border: 1px solid #C796C5;
+  background-color: #EDDEEC !important;
+  border-radius: 6px;
+  padding: 4px 12px;
+  color: #5F6165;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+.comon th{
+    font-size: 0.8rem;
+}
+table td{
+    font-size: 0.8rem;
+    color: #5F6165 !important;
+    font-weight: 600 !important;
+}
+.badge.green{
+    background-color: #DEEEE8 !important;
+    color: rgb(20, 121, 20);
+}
+.badge.red{
+    background-color: #FDE4E4 !important;
+    color: var(--prmary-color);
+}
+.com{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #DEEEE8;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+}
+.com i{
+    color: #5F6165;
+}
+ 
+/* main section end */

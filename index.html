@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- _____________________________________fav-icon____________________________________ -->
+  <link rel="icon" href="/assets/images/Fav-icon/fav-icon.png" type="image/x-icon" />
+  <!-- _____________________________________fav-icon____________________________________ -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ###############################-----bootstrap--start------######################################### -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+  <!-- ###############################-----bootstrap---end---######################################### -->
+
+  <!-- ###############################-----Font-awosome--start------######################################### -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <!-- ###############################-----Font-awosome--end------######################################### -->
+
+  <!-- ###############################-----syle--files--start----######################################### -->
+  <link rel="stylesheet" href="/assets/style/style.css">
+  <link rel="stylesheet" href="/assets/style/notification.css">
+  <!-- ###############################-----syle--files--start----######################################### -->
+
+  <!-- ##########################-----------------Google-fonts--------######################################## -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap"
+    rel="stylesheet">
+
+  <title>Admin Dashboard</title>
+  <style>
+    /* Additional responsive styles */
+    @media (max-width: 992px) {
+      .sidebar {
+        position: fixed;
+        z-index: 1000;
+        left: -100%;
+        transition: left 0.3s ease;
+        width: 280px;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      
+      .sidebar.show {
+        left: 0;
+      }
+      
+      .main {
+        margin-left: 0 !important;
+      }
+      
+      .profile {
+        justify-content: flex-end !important;
+      }
+      
+      .search {
+        width: 150px !important;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .input-section {
+        width: 180px !important;
+      }
+      
+      .filter-section {
+        flex-wrap: wrap;
+        gap: 10px !important;
+      }
+      
+      .filter {
+        font-size: 14px;
+      }
+      
+      .notification-item {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 10px !important;
+      }
+      
+      .notification-content {
+        flex-direction: column;
+        gap: 5px !important;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .search {
+        display: none;
+      }
+      
+      .input-section {
+        width: 140px !important;
+      }
+      
+      .heading-1 {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Mobile Sidebar Overlay -->
+  <div class="sidebar-overlay"></div>
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Mobile Sidebar Toggle Button -->
+      <button class="btn d-lg-none position-fixed top-0 start-0 m-2" style="z-index: 1001;" id="sidebarToggle">
+        <i class="fas fa-bars" style="font-size: 1.3rem !important;"></i>
+      </button>
+
+      <!-- Sidebar -->
+      <aside class="col-lg-2 bg-white p-3 min-vh-100 sidebar">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="logo">
+            <a href="" class="">
+              <img src="/assets/images/Logo/mewof-logo.png" class="img-fluid m t-3" width="140px" alt="">
+            </a>
+          </div>
+          <button class="btn d-lg-none" id="closeSidebar">
+            <i class="fas fa-times" style="font-size: 1.3rem !important;"></i>
+          </button>
+        </div>
+        <ul class="nav flex-column gap-2 mt-4">
+          <li class="nav-item">
+            <a class="nav-link active d-flex align-items-center gap-2" href="/notification.html">
+              <i class="fas fa-shield-alt"></i>
+              Dashboard</a>
+          </li>
+          <li class="nav-item"><a class="nav-link active d-flex align-items-center gap-2 " href="#">
+              <i class="fas fa-paw"></i>
+              Pet Ad</a></li>
+          <li class="nav-item"><a class="nav-link active d-flex align-items-center gap-2" href="#">
+              <i class="fas fa-shield-alt"></i>
+              Services</a></li>
+          <li class="nav-item"><a class="nav-link active d-flex align-items-center gap-2" href="#">
+              <img src="/assets/images/baskitt.svg" class="img-fluid" width="18" alt="">
+              Vet Services</a></li>
+          <li class="nav-item"><a class="nav-link active d-flex align-items-center gap-2" href="#">
+              <i class="fas fa-blog"></i>
+              Blogs</a></li>
+          <li class="nav-item"><a class="nav-link active d-flex align-items-center gap-2" href="#">
+              <i class="fas fa-microphone"></i>
+              Advertisement</a></li>
+          <li class="nav-item"><a class="nav-link active d-flex align-items-center gap-2" href="#">
+              <i class="fas fa-user"></i>
+              Profile Details</a></li>
+        </ul>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="col-lg-10 p-4 main bg-light">
+
+        <div class="row align-items-center">
+          <!-- Left Column -->
+          <div class="col-md-6 col-12 d-flex flex-column gap-1">
+            <p class="mb-0 disable">Pages / Dashboard</p>
+            <h2 class="mb-0 heading">Main Dashboard</h2>
+          </div>
+
+          <!-- Right Column -->
+          <div class="profile col-md-6 col-12 d-flex justify-content-end align-items-center gap-2 mt-2 mt-md-0">
+            <input type="search" class="search" placeholder="Search">
+            <a href="/notification.html"><i class="fa-regular fa-bell"></i></a>
+            <img src="/assets/images/profile-img.png" class="img-fluid rounded-circle" width="40px" alt="">
+          </div>
+        </div>
+        <hr>
+
+        <!-- notification section -->
+
+        <h2 class="mb-0 fs-5">All Notificaton</h2>
+        <div class="container bg-white px-3 py-3 rounded-2 shadow-sm mt-2">
+          <div class="row align-items-center">
+            <div class="col-12 d-flex align-items-center justify-content-between gap-4 flex-wrap">
+              <div class="d-flex align-items-start align-items-lg-center gap-4 flex-column flex-lg-row flex-wrap">
+                <!-- Search Input -->
+                <div class="input position-relative">
+                  <i class="fa-solid fa-magnifying-glass position-absolute d-none d-lg-block  "></i>
+                  <input type="text" placeholder="Search ID products, or other..." class="input-section">
+                </div>
+                <!-- Filters -->
+                <div class="d-flex align-items-center gap-5  flex-wrap filter-section">
+                  <!-- Filter Icon -->
+                  <div class="filter d-flex align-items-center gap-1">
+                    <img src="/assets/images/Fav-icon/fliter-icon.svg" alt="">
+                    Filter
+                  </div>
+
+                  <!-- Calendar Icon -->
+                  <div class="filter d-flex align-items-center">
+                    <img src="/assets/images/calender.svg" width="17px">
+                    April11-April24
+                  </div>
+
+                  <!-- Download Icon -->
+                  <div class="filter d-flex align-items-center gap-1">
+                    <img src="/assets/images/download.svg" width="17px"> Download
+                  </div>
+                </div>
+              </div>
+              <!-- days -->
+              <div class="d-flex align-items-center gap-3">
+                <p class="mb-0 primary heading-1">Today</p>
+                <p class="mb-0 heading-1">7 day</p>
+                <p class="mb-0 heading-1">All</p>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3 border border-1 p-2 rounded-3">
+            <div class="d-flex align-items-center justify-content-between my-3 notification-item">
+              <div class="d-flex align-items-center gap-3 notification-content">
+                <div class="tropghy d-flex align-items-center justify-content-center">
+                  <i class="fas fa-trophy text-white"></i> 
+                </div>
+                <div class="content">
+                  <p class="mb-0">Your Account has been created<span class="text-black"> successfully done</span></p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-5">
+                <div class="hours">
+                  <p class="mb-0">23 hours ago</p>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-ellipsis-vertical" type="button"></i>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <div class="d-flex align-items-center justify-content-between my-3 notification-item">
+              <div class="d-flex align-items-center gap-3 notification-content">
+                <div class="tropghy d-flex align-items-center justify-content-center" style="background-color: #B4C408;">
+                  <i class="fas fa-trophy text-white"></i> 
+                </div>
+                <div class="content">
+                  <p class="mb-0">Your Account has been created<span class="text-black"> successfully done</span></p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-5">
+                <div class="hours">
+                  <p class="mb-0">23 hours ago</p>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-ellipsis-vertical" type="button"></i>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <div class="d-flex align-items-center justify-content-between my-3 notification-item">
+              <div class="d-flex align-items-center gap-3 notification-content">
+                <div class="tropghy d-flex align-items-center justify-content-center" style="background-color: #5465FF;">
+                  <i class="fas fa-trophy text-white"></i> 
+                </div>
+                <div class="content">
+                  <p class="mb-0">Your Account has been created<span class="text-black"> successfully done</span></p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-5">
+                <div class="hours">
+                  <p class="mb-0">23 hours ago</p>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-ellipsis-vertical" type="button"></i>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <div class="d-flex align-items-center justify-content-between my-3 notification-item">
+              <div class="d-flex align-items-center gap-3 notification-content">
+                <div class="tropghy d-flex align-items-center justify-content-center" style="background-color: #34A853;">
+                  <i class="fas fa-trophy text-white"></i> 
+                </div>
+                <div class="content">
+                  <p class="mb-0">Your Account has been created<span class="text-black"> successfully done</span></p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-5">
+                <div class="hours">
+                  <p class="mb-0">23 hours ago</p>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-ellipsis-vertical" type="button"></i>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <div class="d-flex align-items-center justify-content-between my-3 notification-item">
+              <div class="d-flex align-items-center gap-3 notification-content">
+                <div class="tropghy d-flex align-items-center justify-content-center" style="background-color: #5465FF;">
+                  <i class="fa-solid fa-book text-white"></i> 
+                </div>
+                <div class="content">
+                  <p class="mb-0">Your Account has been created<span class="text-black"> successfully done</span></p>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-5">
+                <div class="hours">
+                  <p class="mb-0">23 hours ago</p>
+                </div>
+                <div class="icon">
+                  <i class="fa-solid fa-ellipsis-vertical" type="button"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="button mt-3 text-lg-end">
+            <button>Clear All</button>
+          </div>
+        </div>
+
+        <!-- notification section -->
+
+      </main>
+    </div>
+  </div>
+
+  <!-- _________________________________________JAVA-SCRIP______________________________________________ -->
+  <script src="/assets/Java-script/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <script>
+    // Enhanced sidebar toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const sidebar = document.querySelector('.sidebar');
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      const closeSidebar = document.getElementById('closeSidebar');
+      const sidebarOverlay = document.querySelector('.sidebar-overlay');
+      
+      sidebarToggle.addEventListener('click', function() {
+        sidebar.classList.add('show');
+        sidebarOverlay.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+      });
+      
+      closeSidebar.addEventListener('click', function() {
+        sidebar.classList.remove('show');
+        sidebarOverlay.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      });
+      
+      sidebarOverlay.addEventListener('click', function() {
+        sidebar.classList.remove('show');
+        sidebarOverlay.style.display = 'none';
+        document.body.style.overflow = 'auto';
+      });
+      
+      // Handle window resize
+      function handleResize() {
+        if (window.innerWidth >= 992) {
+          sidebar.classList.remove('show');
+          sidebarOverlay.style.display = 'none';
+          document.body.style.overflow = 'auto';
+        }
+      }
+      
+      window.addEventListener('resize', handleResize);
+    });
+  </script>
+</body>
+</html>
